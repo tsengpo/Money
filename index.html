@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-theme="colorful">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>繳款提醒神器｜家庭帳單勾勾表</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      font-family: "Inter", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    }
+
+    /* ============ THEME: COLORFUL (繽紛) ============ */
+    html[data-theme="colorful"] {
+      color-scheme: light;
+      --bg-page: linear-gradient(155deg, #fff5f9 0%, #f3f7ff 48%, #fffbeb 100%);
+      --bg-dots: radial-gradient(rgba(244, 114, 182, 0.12) 1.5px, transparent 1.5px);
+      --text-main: #33293a;
+      --text-muted: #7e688f;
+      --header-bg: rgba(255, 255, 255, 0.9);
+      --header-border: rgba(251, 207, 232, 0.8);
+      --surface-bg: rgba(255, 255, 255, 0.96);
+      --surface-border: #fce7f3;
+      --surface-soft: #fdf4ff;
+      --modal-bg: #ffffff;
+      --modal-header: linear-gradient(90deg, rgba(253, 242, 248, 0.9), rgba(250, 245, 255, 0.9));
+      --input-bg: #ffffff;
+      --input-border: #f3e8ff;
+      --input-text: #1e293b;
+      --btn-primary: linear-gradient(90deg, #ec4899, #a855f7);
+      --btn-primary-text: #ffffff;
+      --btn-sec-bg: rgba(243, 232, 255, 0.85);
+      --btn-sec-text: #7e22ce;
+      --progress-track: rgba(252, 231, 243, 0.8);
+      --progress-fill: linear-gradient(90deg, #f472b6, #fbbf24, #34d399);
+      --hint-bg: linear-gradient(90deg, rgba(243, 232, 255, 0.8), rgba(252, 231, 243, 0.75), rgba(254, 243, 199, 0.75));
+      --hint-border: rgba(251, 207, 232, 0.7);
+      --hint-text: #581c87;
+      --cat-wrap-bg: rgba(250, 245, 255, 0.55);
+      --cat-wrap-border: rgba(233, 213, 255, 0.8);
+      --cat-head-bg: linear-gradient(90deg, rgba(250, 245, 255, 0.95), rgba(253, 242, 248, 0.6), rgba(240, 249, 255, 0.7));
+      --cat-title: #3b0764;
+      --pill-bg: rgba(255, 255, 255, 0.92);
+      --pill-border: rgba(251, 207, 232, 0.9);
+      --pill-text: #6b21a8;
+      --stat1-bg: linear-gradient(135deg, #f0f9ff, #eef2ff);
+      --stat1-border: rgba(186, 230, 253, 0.8);
+      --stat1-title: #4338ca;
+      --stat1-val: #312e81;
+      --stat2-bg: linear-gradient(135deg, #fff1f2, #fdf2f8);
+      --stat2-border: rgba(254, 205, 211, 0.85);
+      --stat2-title: #be123c;
+      --stat2-val: #e11d48;
+      --stat3-bg: linear-gradient(135deg, #fffbeb, #fefce8);
+      --stat3-border: rgba(253, 230, 138, 0.85);
+      --stat3-title: #92400e;
+      --stat3-val: #d97706;
+    }
+
+    /* ============ THEME: MINIMAL (簡約風) ============ */
+    html[data-theme="minimal"] {
+      color-scheme: light;
+      --bg-page: #f4f6f9;
+      --bg-dots: none;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --header-bg: rgba(255, 255, 255, 0.96);
+      --header-border: #e2e8f0;
+      --surface-bg: #ffffff;
+      --surface-border: #e2e8f0;
+      --surface-soft: #f8fafc;
+      --modal-bg: #ffffff;
+      --modal-header: #ffffff;
+      --input-bg: #ffffff;
+      --input-border: #cbd5e1;
+      --input-text: #0f172a;
+      --btn-primary: #0f172a;
+      --btn-primary-text: #ffffff;
+      --btn-sec-bg: #f1f5f9;
+      --btn-sec-text: #334155;
+      --progress-track: #e2e8f0;
+      --progress-fill: #10b981;
+      --hint-bg: #e2e8f0;
+      --hint-border: #cbd5e1;
+      --hint-text: #334155;
+      --cat-wrap-bg: #f8fafc;
+      --cat-wrap-border: #e2e8f0;
+      --cat-head-bg: #f1f5f9;
+      --cat-title: #0f172a;
+      --pill-bg: #ffffff;
+      --pill-border: #e2e8f0;
+      --pill-text: #475569;
+      --stat1-bg: #f8fafc;
+      --stat1-border: #e2e8f0;
+      --stat1-title: #64748b;
+      --stat1-val: #0f172a;
+      --stat2-bg: #fef2f2;
+      --stat2-border: #fecaca;
+      --stat2-title: #b91c1c;
+      --stat2-val: #dc2626;
+      --stat3-bg: #fffbeb;
+      --stat3-border: #fde68a;
+      --stat3-title: #92400e;
+      --stat3-val: #d97706;
+    }
+
+    /* ============ THEME: DARK (暗黑) ============ */
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-page: #0b1120;
+      --bg-dots: none;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --header-bg: rgba(15, 23, 42, 0.92);
+      --header-border: #1e293b;
+      --surface-bg: #151e31;
+      --surface-border: #273449;
+      --surface-soft: #1e293b;
+      --modal-bg: #151e31;
+      --modal-header: #1e293b;
+      --input-bg: #0f172a;
+      --input-border: #334155;
+      --input-text: #f8fafc;
+      --btn-primary: #38bdf8;
+      --btn-primary-text: #0f172a;
+      --btn-sec-bg: #1e293b;
+      --btn-sec-text: #cbd5e1;
+      --progress-track: #1e293b;
+      --progress-fill: linear-gradient(90deg, #38bdf8, #34d399);
+      --hint-bg: #1e293b;
+      --hint-border: #334155;
+      --hint-text: #cbd5e1;
+      --cat-wrap-bg: #0f172a;
+      --cat-wrap-border: #273449;
+      --cat-head-bg: #1e293b;
+      --cat-title: #f8fafc;
+      --pill-bg: #151e31;
+      --pill-border: #334155;
+      --pill-text: #cbd5e1;
+      --stat1-bg: #1e293b;
+      --stat1-border: #334155;
+      --stat1-title: #94a3b8;
+      --stat1-val: #f8fafc;
+      --stat2-bg: rgba(136, 19, 55, 0.35);
+      --stat2-border: rgba(244, 63, 94, 0.4);
+      --stat2-title: #fda4af;
+      --stat2-val: #fb7185;
+      --stat3-bg: rgba(120, 53, 15, 0.35);
+      --stat3-border: rgba(245, 158, 11, 0.4);
+      --stat3-title: #fcd34d;
+      --stat3-val: #fbbf24;
+    }
+
+    body {
+      background: var(--bg-page);
+      background-attachment: fixed;
+      color: var(--text-main);
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.25s ease, color 0.2s ease;
+    }
+
+    .page-dots {
+      background-image: var(--bg-dots);
+      background-size: 22px 22px;
+    }
+
+    .theme-header {
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--header-border);
+    }
+
+    .theme-surface {
+      background: var(--surface-bg);
+      border: 1.5px solid var(--surface-border);
+    }
+
+    .theme-btn-primary {
+      background: var(--btn-primary);
+      color: var(--btn-primary-text);
+    }
+
+    .theme-btn-sec {
+      background: var(--btn-sec-bg);
+      color: var(--btn-sec-text);
+    }
+
+    .theme-modal {
+      background: var(--modal-bg);
+      border: 1.5px solid var(--surface-border);
+      color: var(--text-main);
+    }
+
+    .theme-modal-header {
+      background: var(--modal-header);
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    .theme-input {
+      background: var(--input-bg);
+      border: 1.5px solid var(--input-border);
+      color: var(--input-text);
+    }
+    .theme-input:focus {
+      outline: none;
+      border-color: #ec4899;
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.18);
+    }
+    html[data-theme="minimal"] .theme-input:focus {
+      border-color: #0f172a;
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.12);
+    }
+    html[data-theme="dark"] .theme-input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    /* Status Card Themes (Light & Colorful) */
+    .bill-card-red {
+      background-color: #fff1f2;
+      border-color: #fda4af;
+      border-left-width: 6px;
+      border-left-color: #f43f5e;
+      color: #1e293b;
+    }
+    .bill-card-yellow {
+      background-color: #fefce8;
+      border-color: #fde047;
+      border-left-width: 6px;
+      border-left-color: #f59e0b;
+      color: #1e293b;
+    }
+    .bill-card-green {
+      background-color: #ecfdf5;
+      border-color: #6ee7b7;
+      border-left-width: 6px;
+      border-left-color: #10b981;
+      color: #1e293b;
+    }
+    .bill-card-white {
+      background-color: #ffffff;
+      border-color: #e2e8f0;
+      border-left-width: 6px;
+      border-left-color: #cbd5e1;
+      color: #475569;
+    }
+
+    /* Dark Mode Overrides for Status Cards (Keep Paid strictly WHITE!) */
+    html[data-theme="dark"] .bill-card-red {
+      background-color: rgba(136, 19, 55, 0.38);
+      border-color: rgba(244, 63, 94, 0.55);
+      border-left-color: #fb7185;
+      color: #ffe4e6;
+    }
+    html[data-theme="dark"] .bill-card-yellow {
+      background-color: rgba(120, 53, 15, 0.38);
+      border-color: rgba(245, 158, 11, 0.55);
+      border-left-color: #fbbf24;
+      color: #fef3c7;
+    }
+    html[data-theme="dark"] .bill-card-green {
+      background-color: rgba(6, 78, 59, 0.42);
+      border-color: rgba(16, 185, 129, 0.55);
+      border-left-color: #34d399;
+      color: #d1fae5;
+    }
+    html[data-theme="dark"] .bill-card-white {
+      background-color: #ffffff;
+      border-color: #e2e8f0;
+      border-left-color: #94a3b8;
+      color: #334155;
+    }
+
+    .accordion-chevron {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .accordion-open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .modal-backdrop {
+      background-color: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(4px);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 page-dots">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 theme-header backdrop-blur-md shadow-xs">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div id="brand-badge" class="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 shadow-sm text-xl">
+          🐱
+        </div>
+        <div class="min-w-0">
+          <h1 id="brand-title" class="text-base sm:text-lg font-extrabold truncate leading-tight">繳款提醒神器</h1>
+          <p id="header-date" class="text-xs font-medium truncate" style="color: var(--text-muted)">載入日期中...</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-toggle-all" type="button" class="theme-btn-sec px-2.5 py-2 text-xs font-semibold rounded-2xl transition flex items-center gap-1 active:scale-95 hover:opacity-90" title="展開或收合全部群組">
+          <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline" id="toggle-all-text">全部展開</span>
+        </button>
+        <button id="btn-add-group" type="button" class="theme-btn-primary px-3.5 py-2 text-xs sm:text-sm font-bold active:scale-95 rounded-2xl transition shadow-sm flex items-center gap-1.5 hover:opacity-95">
+          <i data-lucide="folder-plus" class="w-4 h-4"></i>
+          <span>新增大群組</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 pt-3.5 space-y-4">
+
+    <!-- Theme Switcher Bar -->
+    <section class="theme-surface rounded-2xl px-3.5 py-2 flex items-center justify-between gap-2 shadow-2xs">
+      <div class="flex items-center gap-1.5 text-xs font-bold shrink-0" style="color: var(--text-muted)">
+        <i data-lucide="palette" class="w-3.5 h-3.5"></i>
+        <span>頁面風格</span>
+      </div>
+      <div id="theme-switcher" class="grid grid-cols-3 gap-1 p-1 rounded-xl" style="background: var(--surface-soft)">
+        <button type="button" data-theme-btn="colorful" class="theme-opt px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap">
+          🎨 繽紛
+        </button>
+        <button type="button" data-theme-btn="minimal" class="theme-opt px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap">
+          🤍 簡約
+        </button>
+        <button type="button" data-theme-btn="dark" class="theme-opt px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap">
+          🌙 暗黑
+        </button>
+      </div>
+    </section>
+
+    <!-- Summary Dashboard -->
+    <section class="theme-surface rounded-3xl p-4 shadow-sm">
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-3 mb-3.5">
+        <div class="rounded-2xl p-3 border" style="background: var(--stat1-bg); border-color: var(--stat1-border)">
+          <div class="text-[11px] sm:text-xs font-semibold mb-0.5" style="color: var(--stat1-title)">✨ 待繳總額</div>
+          <div id="stat-unpaid-amount" class="text-sm sm:text-xl font-extrabold tabular-nums truncate" style="color: var(--stat1-val)">$0</div>
+          <div id="stat-unpaid-count" class="text-[11px] mt-0.5 font-medium opacity-80" style="color: var(--stat1-title)">0 筆待繳</div>
+        </div>
+        <div class="rounded-2xl p-3 border" style="background: var(--stat2-bg); border-color: var(--stat2-border)">
+          <div class="text-[11px] sm:text-xs font-semibold mb-0.5" style="color: var(--stat2-title)">🔴 5天內緊急</div>
+          <div id="stat-red-count" class="text-sm sm:text-xl font-extrabold tabular-nums" style="color: var(--stat2-val)">0 筆</div>
+          <div id="stat-red-amount" class="text-[11px] mt-0.5 tabular-nums truncate font-medium opacity-85" style="color: var(--stat2-title)">$0</div>
+        </div>
+        <div class="rounded-2xl p-3 border" style="background: var(--stat3-bg); border-color: var(--stat3-border)">
+          <div class="text-[11px] sm:text-xs font-semibold mb-0.5" style="color: var(--stat3-title)">🟡 10天內提醒</div>
+          <div id="stat-yellow-count" class="text-sm sm:text-xl font-extrabold tabular-nums" style="color: var(--stat3-val)">0 筆</div>
+          <div id="stat-yellow-amount" class="text-[11px] mt-0.5 tabular-nums truncate font-medium opacity-85" style="color: var(--stat3-title)">$0</div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-bold" style="color: var(--text-main)">🐾 本期繳款進度</span>
+          <span id="stat-progress-text" class="font-bold tabular-nums" style="color: var(--text-muted)">0 / 0 筆已完成 (0%)</span>
+        </div>
+        <div class="w-full h-3 rounded-full overflow-hidden p-0.5" style="background: var(--progress-track)">
+          <div id="stat-progress-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: var(--progress-fill)"></div>
+        </div>
+      </div>
+
+      <!-- Color Legend -->
+      <div class="mt-3.5 pt-3 border-t flex flex-wrap items-center justify-between gap-2 text-[11px]" style="border-color: var(--surface-border); color: var(--text-muted)">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-medium">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>紅：剩 5 天內</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>黃：剩 6~10 天</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>綠：超過 10 天</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-white border border-slate-300"></span>白：已繳完</span>
+        </div>
+        <button id="btn-reset-demo" type="button" class="underline underline-offset-2 transition font-medium hover:opacity-80" style="color: var(--text-muted)">
+          恢復範本資料
+        </button>
+      </div>
+    </section>
+
+    <!-- Filter Bar -->
+    <section class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5" id="filter-bar">
+      <button type="button" data-filter="all" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition border">
+        🌈 全部項目
+      </button>
+      <button type="button" data-filter="red" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition border">
+        🔴 剩 5 天內
+      </button>
+      <button type="button" data-filter="yellow" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition border">
+        🟡 剩 6~10 天
+      </button>
+      <button type="button" data-filter="green" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition border">
+        🟢 超過 10 天
+      </button>
+      <button type="button" data-filter="white" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition border">
+        ⚪ 已繳完
+      </button>
+    </section>
+
+    <!-- Helper Tip -->
+    <div id="hierarchy-hint" class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl border text-xs" style="background: var(--hint-bg); border-color: var(--hint-border); color: var(--hint-text)">
+      <div class="flex items-center gap-2">
+        <span class="text-base shrink-0">💡</span>
+        <span>點擊<strong>大群組</strong>（如爸爸、媽媽）展開第二層<strong>大項</strong>（卡費、管理費等），再點開就能勾選或新增繳款細項！</span>
+      </div>
+      <button id="btn-close-hint" type="button" class="p-1 hover:opacity-70 rounded-xl shrink-0" aria-label="關閉提示">
+        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+
+    <!-- Groups Container (Level 1 -> Level 2 -> Level 3) -->
+    <section id="groups-container" class="space-y-4"></section>
+
+    <!-- Empty State -->
+    <section id="empty-state" class="hidden theme-surface rounded-3xl border-dashed p-10 text-center">
+      <div class="w-14 h-14 mx-auto mb-3 rounded-2xl text-3xl flex items-center justify-center" style="background: var(--surface-soft)">
+        🐱
+      </div>
+      <h3 class="text-sm font-bold mb-1" id="empty-title" style="color: var(--text-main)">目前沒有大群組</h3>
+      <p class="text-xs mb-4" id="empty-desc" style="color: var(--text-muted)">先建立一個大群組（例如：爸爸、媽媽、共用帳單），再新增裡面的大項與繳款細項。</p>
+      <button id="btn-empty-add" type="button" class="theme-btn-primary px-4 py-2 text-xs font-bold rounded-2xl transition shadow-sm">
+        ＋ 新增第一個大群組
+      </button>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl theme-btn-primary text-xs sm:text-sm font-semibold shadow-lg opacity-0 pointer-events-none transition-all duration-200 translate-y-2 flex items-center gap-2 whitespace-nowrap">
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- Modal 1: Add / Edit Group (Level 1) -->
+  <div id="modal-group" class="fixed inset-0 z-40 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="theme-modal rounded-3xl shadow-xl w-full max-w-md max-h-[90vh] overflow-y-auto">
+      <div class="theme-modal-header px-5 py-4 flex items-center justify-between sticky top-0 z-10">
+        <h2 id="modal-group-title" class="text-base font-extrabold">新增大群組</h2>
+        <button type="button" data-close-modal="modal-group" class="p-1.5 rounded-xl hover:opacity-70" style="color: var(--text-muted)">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="form-group" class="p-5 space-y-4">
+        <input type="hidden" id="group-id-input" />
+        <div>
+          <label class="block text-xs font-bold mb-1.5" for="group-name-input" style="color: var(--text-muted)">群組名稱</label>
+          <input id="group-name-input" type="text" required placeholder="例如：爸爸、媽媽、貓主子、家用" class="theme-input w-full px-3.5 py-2.5 text-sm rounded-2xl" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1.5" style="color: var(--text-muted)">選擇可愛頭像（含多種貓咪！）</label>
+          <div id="group-emoji-picker" class="grid grid-cols-6 gap-2"></div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modal-group" class="theme-btn-sec px-4 py-2 text-xs sm:text-sm font-semibold rounded-2xl transition">取消</button>
+          <button type="submit" class="theme-btn-primary px-4 py-2 text-xs sm:text-sm font-bold rounded-2xl transition shadow-sm">儲存群組</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Add / Edit Category (Level 2) -->
+  <div id="modal-category" class="fixed inset-0 z-40 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="theme-modal rounded-3xl shadow-xl w-full max-w-md max-h-[90vh] overflow-y-auto">
+      <div class="theme-modal-header px-5 py-4 flex items-center justify-between sticky top-0 z-10">
+        <h2 id="modal-category-title" class="text-base font-extrabold">新增第二層大項</h2>
+        <button type="button" data-close-modal="modal-category" class="p-1.5 rounded-xl hover:opacity-70" style="color: var(--text-muted)">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="form-category" class="p-5 space-y-4">
+        <input type="hidden" id="cat-group-id-input" />
+        <input type="hidden" id="cat-id-input" />
+        <div>
+          <label class="block text-xs font-bold mb-1.5" for="cat-name-input" style="color: var(--text-muted)">大項名稱</label>
+          <input id="cat-name-input" type="text" required placeholder="例如：卡費、管理費、保險費、貓咪開銷" class="theme-input w-full px-3.5 py-2.5 text-sm rounded-2xl" />
+          <div class="flex flex-wrap gap-1.5 mt-2">
+            <button type="button" data-quick-cat="卡費|💳" class="quick-cat-btn theme-btn-sec px-2.5 py-1 text-[11px] font-semibold rounded-xl hover:opacity-85">💳 卡費</button>
+            <button type="button" data-quick-cat="管理費|🏢" class="quick-cat-btn theme-btn-sec px-2.5 py-1 text-[11px] font-semibold rounded-xl hover:opacity-85">🏢 管理費</button>
+            <button type="button" data-quick-cat="保險費|🛡️" class="quick-cat-btn theme-btn-sec px-2.5 py-1 text-[11px] font-semibold rounded-xl hover:opacity-85">🛡️ 保險費</button>
+            <button type="button" data-quick-cat="電信費|📱" class="quick-cat-btn theme-btn-sec px-2.5 py-1 text-[11px] font-semibold rounded-xl hover:opacity-85">📱 電信費</button>
+            <button type="button" data-quick-cat="水電瓦斯|💡" class="quick-cat-btn theme-btn-sec px-2.5 py-1 text-[11px] font-semibold rounded-xl hover:opacity-85">💡 水電瓦斯</button>
+            <button type="button" data-quick-cat="毛孩開銷|🐱" class="quick-cat-btn theme-btn-sec px-2.5 py-1 text-[11px] font-semibold rounded-xl hover:opacity-85">🐱 毛孩開銷</button>
+            <button type="button" data-quick-cat="房貸／房租|🏠" class="quick-cat-btn theme-btn-sec px-2.5 py-1 text-[11px] font-semibold rounded-xl hover:opacity-85">🏠 房貸／房租</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1.5" style="color: var(--text-muted)">分類圖示</label>
+          <div id="cat-emoji-picker" class="grid grid-cols-6 gap-2"></div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modal-category" class="theme-btn-sec px-4 py-2 text-xs sm:text-sm font-semibold rounded-2xl transition">取消</button>
+          <button type="submit" class="theme-btn-primary px-4 py-2 text-xs sm:text-sm font-bold rounded-2xl transition shadow-sm">儲存大項</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Add / Edit Bill Item (Level 3) -->
+  <div id="modal-item" class="fixed inset-0 z-40 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="theme-modal rounded-3xl shadow-xl w-full max-w-md max-h-[92vh] overflow-y-auto">
+      <div class="theme-modal-header px-5 py-4 flex items-center justify-between sticky top-0 z-10">
+        <h2 id="modal-item-title" class="text-base font-extrabold">新增繳款項目</h2>
+        <button type="button" data-close-modal="modal-item" class="p-1.5 rounded-xl hover:opacity-70" style="color: var(--text-muted)">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="form-item" class="p-5 space-y-4">
+        <input type="hidden" id="item-group-id-input" />
+        <input type="hidden" id="item-cat-id-input" />
+        <input type="hidden" id="item-id-input" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-3">
+          <div class="sm:col-span-3">
+            <label class="block text-xs font-bold mb-1.5" for="item-name-input" style="color: var(--text-muted)">項目名稱</label>
+            <input id="item-name-input" type="text" required placeholder="例如：台新卡、溝貝管理費" class="theme-input w-full px-3.5 py-2.5 text-sm rounded-2xl" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold mb-1.5" for="item-amount-input" style="color: var(--text-muted)">金額 (NT$)</label>
+            <input id="item-amount-input" type="number" min="0" step="1" placeholder="0" class="theme-input w-full px-3.5 py-2.5 text-sm rounded-2xl tabular-nums" />
+          </div>
+        </div>
+
+        <!-- Cycle Selection -->
+        <div>
+          <label class="block text-xs font-bold mb-1.5" style="color: var(--text-muted)">繳款週期（可勾選）</label>
+          <div class="grid grid-cols-5 gap-1.5" id="cycle-selector">
+            <button type="button" data-cycle="once" class="cycle-btn py-2 px-1 text-xs font-semibold rounded-xl border transition">單次</button>
+            <button type="button" data-cycle="weekly" class="cycle-btn py-2 px-1 text-xs font-semibold rounded-xl border transition">每週</button>
+            <button type="button" data-cycle="monthly" class="cycle-btn py-2 px-1 text-xs font-semibold rounded-xl border transition">每月</button>
+            <button type="button" data-cycle="quarterly" class="cycle-btn py-2 px-1 text-xs font-semibold rounded-xl border transition">每季</button>
+            <button type="button" data-cycle="yearly" class="cycle-btn py-2 px-1 text-xs font-semibold rounded-xl border transition">每年</button>
+          </div>
+        </div>
+
+        <!-- Due Date with Live Color Preview -->
+        <div>
+          <label class="block text-xs font-bold mb-1.5" for="item-date-input" style="color: var(--text-muted)">最後繳款日期</label>
+          <input id="item-date-input" type="date" required class="theme-input w-full px-3.5 py-2.5 text-sm rounded-2xl" />
+          <div id="item-color-preview" class="mt-2 px-3.5 py-2 rounded-2xl text-xs font-semibold flex items-center justify-between border">
+            <span id="item-preview-label">提醒顏色預覽</span>
+            <span id="item-preview-days" class="font-bold"></span>
+          </div>
+        </div>
+
+        <!-- Note -->
+        <div>
+          <label class="block text-xs font-bold mb-1.5" for="item-note-input" style="color: var(--text-muted)">備註（選填）</label>
+          <input id="item-note-input" type="text" placeholder="例如：3.6.9.12月、801+1128、自動扣繳" class="theme-input w-full px-3.5 py-2.5 text-sm rounded-2xl" />
+        </div>
+
+        <!-- Paid Toggle -->
+        <label class="flex items-center justify-between p-3.5 rounded-2xl border cursor-pointer" style="background: var(--surface-soft); border-color: var(--surface-border)">
+          <div>
+            <div class="text-xs font-bold" style="color: var(--text-main)">標記為已繳完</div>
+            <div class="text-[11px]" style="color: var(--text-muted)">勾選後單項卡片會變回白色</div>
+          </div>
+          <input id="item-paid-input" type="checkbox" class="w-5 h-5 rounded accent-pink-500 cursor-pointer" />
+        </label>
+
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button id="btn-delete-item" type="button" class="hidden px-3 py-2 text-xs sm:text-sm font-semibold text-rose-500 hover:bg-rose-500/10 rounded-2xl transition flex items-center gap-1">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+            <span>刪除</span>
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" data-close-modal="modal-item" class="theme-btn-sec px-4 py-2 text-xs sm:text-sm font-semibold rounded-2xl transition">取消</button>
+            <button type="submit" class="theme-btn-primary px-4 py-2 text-xs sm:text-sm font-bold rounded-2xl transition shadow-sm">儲存項目</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4: Confirm Dialog -->
+  <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="theme-modal rounded-3xl shadow-xl w-full max-w-sm overflow-hidden p-5 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 id="confirm-title" class="text-sm font-extrabold">確認刪除？</h3>
+          <p id="confirm-desc" class="text-xs mt-1 leading-relaxed" style="color: var(--text-muted)"></p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" data-close-modal="modal-confirm" class="theme-btn-sec px-3.5 py-2 text-xs font-semibold rounded-2xl transition">取消</button>
+        <button id="btn-confirm-ok" type="button" class="px-3.5 py-2 text-xs font-bold text-white bg-rose-500 hover:bg-rose-600 rounded-2xl transition">確定執行</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'bill_reminder_app_v1';
+      const THEME_STORAGE_KEY = 'bill_reminder_theme_v1';
+
+      // Rich cute avatar options (cats front and center!)
+      const GROUP_EMOJIS = [
+        '🐱', '🐈', '🐈‍⬛', '😺', '😻', '🐾',
+        '🐶', '🐰', '🐻', '🐼', '🦊', '🐹',
+        '🐥', '🐸', '🦄', '🐝', '🍓', '🌸',
+        '👨', '👩', '👴', '👵', '👦', '👧',
+        '🏠', '🏢', '🚗', '💼', '🌈', '⭐'
+      ];
+
+      const CAT_EMOJIS = [
+        '💳', '🏢', '🛡️', '📱', '💡', '🏠',
+        '🐱', '🐾', '🚗', '🏥', '📚', '📺',
+        '🧾', '💰', '🛍️', '🎁', '🍱', '✈️'
+      ];
+
+      const COLORFUL_GROUP_THEMES = [
+        { border: 'border-pink-200/90', headerBg: 'bg-gradient-to-r from-pink-50/90 via-rose-50/50 to-white', avatarBg: 'bg-pink-100 ring-2 ring-pink-200/80' },
+        { border: 'border-sky-200/90', headerBg: 'bg-gradient-to-r from-sky-50/90 via-indigo-50/50 to-white', avatarBg: 'bg-sky-100 ring-2 ring-sky-200/80' },
+        { border: 'border-purple-200/90', headerBg: 'bg-gradient-to-r from-purple-50/90 via-fuchsia-50/50 to-white', avatarBg: 'bg-purple-100 ring-2 ring-purple-200/80' },
+        { border: 'border-amber-200/90', headerBg: 'bg-gradient-to-r from-amber-50/90 via-yellow-50/50 to-white', avatarBg: 'bg-amber-100 ring-2 ring-amber-200/80' },
+        { border: 'border-emerald-200/90', headerBg: 'bg-gradient-to-r from-emerald-50/90 via-teal-50/50 to-white', avatarBg: 'bg-emerald-100 ring-2 ring-emerald-200/80' }
+      ];
+
+      const CYCLE_LABELS = {
+        once: '單次',
+        weekly: '每週',
+        monthly: '每月',
+        quarterly: '每季',
+        yearly: '每年'
+      };
+
+      // Date helpers
+      function getToday() {
+        const now = new Date();
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      }
+
+      function formatDateISO(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function addDaysToToday(offsetDays) {
+        const d = getToday();
+        d.setDate(d.getDate() + offsetDays);
+        return formatDateISO(d);
+      }
+
+      function parseISODate(isoStr) {
+        if (!isoStr) return getToday();
+        const parts = isoStr.split('-').map(Number);
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+      }
+
+      function getDaysRemaining(isoStr) {
+        const due = parseISODate(isoStr);
+        const today = getToday();
+        return Math.round((due.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+      }
+
+      function formatShortDate(isoStr) {
+        const d = parseISODate(isoStr);
+        return `${d.getMonth() + 1}/${d.getDate()}`;
+      }
+
+      function advanceCycleDate(isoStr, cycle) {
+        const d = parseISODate(isoStr);
+        if (cycle === 'weekly') {
+          d.setDate(d.getDate() + 7);
+        } else if (cycle === 'monthly') {
+          const origDay = d.getDate();
+          d.setMonth(d.getMonth() + 1);
+          if (d.getDate() < origDay) d.setDate(0);
+        } else if (cycle === 'quarterly') {
+          const origDay = d.getDate();
+          d.setMonth(d.getMonth() + 3);
+          if (d.getDate() < origDay) d.setDate(0);
+        } else if (cycle === 'yearly') {
+          d.setFullYear(d.getFullYear() + 1);
+        }
+        return formatDateISO(d);
+      }
+
+      function getItemStatus(item) {
+        if (item.paid) return 'white';
+        const days = getDaysRemaining(item.dueDate);
+        if (days <= 5) return 'red';
+        if (days <= 10) return 'yellow';
+        return 'green';
+      }
+
+      function getDaysBadgeText(item) {
+        if (item.paid) return '已繳完';
+        const days = getDaysRemaining(item.dueDate);
+        if (days < 0) return `已逾期 ${Math.abs(days)} 天`;
+        if (days === 0) return '今日到期';
+        return `剩 ${days} 天`;
+      }
+
+      function formatCurrency(val) {
+        const num = Number(val) || 0;
+        return '$' + num.toLocaleString('zh-TW');
+      }
+
+      function uid(prefix) {
+        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function createDefaultData() {
+        return [
+          {
+            id: 'grp_dad',
+            name: '爸爸',
+            emoji: '🐱',
+            expanded: true,
+            categories: [
+              {
+                id: 'cat_dad_card',
+                name: '卡費',
+                emoji: '💳',
+                expanded: true,
+                items: [
+                  { id: 'it_taishin', name: '台新銀行', amount: 17338, dueDate: addDaysToToday(2), cycle: 'monthly', paid: false, note: '每月 07 號繳款' },
+                  { id: 'it_fubon', name: '富邦銀行', amount: 3409, dueDate: addDaysToToday(8), cycle: 'monthly', paid: false, note: '每月 08 號繳款' },
+                  { id: 'it_ubot', name: '聯邦銀行', amount: 5944, dueDate: addDaysToToday(20), cycle: 'monthly', paid: false, note: '每月 27 號繳款' },
+                  { id: 'it_dbs', name: '星展銀行', amount: 4204, dueDate: addDaysToToday(19), cycle: 'monthly', paid: true, note: '每月 26 號繳款' },
+                  { id: 'it_ctbc', name: '中信銀行', amount: 7986, dueDate: addDaysToToday(18), cycle: 'monthly', paid: true, note: '每月 25 號繳款' },
+                  { id: 'it_esun', name: '玉山銀行', amount: 10554, dueDate: addDaysToToday(0), cycle: 'monthly', paid: true, note: '每月 07 號繳款' },
+                  { id: 'it_cathay', name: '國泰世華', amount: 2462, dueDate: addDaysToToday(0), cycle: 'monthly', paid: true, note: '每月 07 號繳款' },
+                  { id: 'it_hncb', name: '華南銀行', amount: 13021, dueDate: addDaysToToday(0), cycle: 'monthly', paid: true, note: '每月 07 號繳款' },
+                  { id: 'it_hsbc', name: '匯豐銀行', amount: 2498, dueDate: addDaysToToday(-5), cycle: 'monthly', paid: true, note: '每月 02 號繳款' }
+                ]
+              },
+              {
+                id: 'cat_dad_telecom',
+                name: '電信費',
+                emoji: '📱',
+                expanded: false,
+                items: [
+                  { id: 'it_fet', name: '遠傳電信', amount: 499, dueDate: addDaysToToday(4), cycle: 'monthly', paid: false, note: '每月 11 號截止' }
+                ]
+              },
+              {
+                id: 'cat_dad_ins',
+                name: '保險費',
+                emoji: '🛡️',
+                expanded: false,
+                items: [
+                  { id: 'it_cathay_life', name: '國泰人壽', amount: 1929, dueDate: addDaysToToday(15), cycle: 'monthly', paid: false, note: '801 + 1128' }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'grp_mom',
+            name: '媽媽',
+            emoji: '😻',
+            expanded: false,
+            categories: [
+              {
+                id: 'cat_mom_mgmt',
+                name: '管理費',
+                emoji: '🏢',
+                expanded: true,
+                items: [
+                  { id: 'it_goubei', name: '溝貝管理費', amount: 5100, dueDate: addDaysToToday(9), cycle: 'quarterly', paid: false, note: '3、6、9、12 月繳交' }
+                ]
+              },
+              {
+                id: 'cat_mom_card',
+                name: '卡費',
+                emoji: '💳',
+                expanded: true,
+                items: [
+                  { id: 'it_kgi', name: '凱基銀行', amount: 0, dueDate: addDaysToToday(18), cycle: 'monthly', paid: true, note: '每月 25 號（本期無消費）' },
+                  { id: 'it_feib', name: '遠東商銀', amount: 0, dueDate: addDaysToToday(17), cycle: 'monthly', paid: true, note: '每月 24 號（本期無消費）' }
+                ]
+              },
+              {
+                id: 'cat_mom_ins',
+                name: '保險費',
+                emoji: '🛡️',
+                expanded: false,
+                items: [
+                  { id: 'it_mom_med', name: '醫療實支實付', amount: 12800, dueDate: addDaysToToday(26), cycle: 'yearly', paid: false, note: '年繳保單' }
+                ]
+              }
+            ]
+          }
+        ];
+      }
+
+      // App State
+      let groups = [];
+      let currentTheme = 'colorful'; // 'colorful' | 'minimal' | 'dark'
+      let activeFilter = 'all';
+      let selectedGroupEmoji = '🐱';
+      let selectedCatEmoji = '💳';
+      let selectedCycle = 'monthly';
+      let pendingConfirmAction = null;
+      let toastTimer = null;
+
+      function loadState() {
+        try {
+          const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+          if (savedTheme && ['colorful', 'minimal', 'dark'].includes(savedTheme)) {
+            currentTheme = savedTheme;
+          }
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              groups = parsed;
+              return;
+            }
+          }
+        } catch (e) {
+          // ignore storage errors
+        }
+        groups = createDefaultData();
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(groups));
+        } catch (e) {
+          // ignore storage errors
+        }
+      }
+
+      function saveTheme() {
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, currentTheme);
+        } catch (e) {
+          // ignore storage errors
+        }
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', currentTheme);
+
+        // Brand badge & title styling per theme
+        const badge = document.getElementById('brand-badge');
+        const title = document.getElementById('brand-title');
+        if (currentTheme === 'colorful') {
+          badge.className = 'w-10 h-10 rounded-2xl bg-gradient-to-br from-pink-400 via-rose-400 to-amber-300 text-white flex items-center justify-center shrink-0 shadow-sm text-xl';
+          title.className = 'text-base sm:text-lg font-extrabold bg-gradient-to-r from-pink-600 via-purple-600 to-sky-600 bg-clip-text text-transparent truncate leading-tight';
+        } else if (currentTheme === 'minimal') {
+          badge.className = 'w-10 h-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-sm text-xl';
+          title.className = 'text-base sm:text-lg font-extrabold text-slate-900 truncate leading-tight';
+        } else {
+          badge.className = 'w-10 h-10 rounded-2xl bg-slate-800 border border-slate-700 text-white flex items-center justify-center shrink-0 shadow-sm text-xl';
+          title.className = 'text-base sm:text-lg font-extrabold text-sky-300 truncate leading-tight';
+        }
+
+        // Theme switcher active button styling
+        document.querySelectorAll('.theme-opt').forEach(btn => {
+          const isAct = btn.dataset.themeBtn === currentTheme;
+          if (isAct) {
+            if (currentTheme === 'colorful') {
+              btn.className = 'theme-opt px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow-xs';
+            } else if (currentTheme === 'minimal') {
+              btn.className = 'theme-opt px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap bg-slate-900 text-white shadow-xs';
+            } else {
+              btn.className = 'theme-opt px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap bg-sky-400 text-slate-950 shadow-xs';
+            }
+          } else {
+            btn.className = 'theme-opt px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap hover:opacity-80';
+            btn.style.color = 'var(--text-muted)';
+          }
+        });
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        const msgEl = document.getElementById('toast-message');
+        msgEl.textContent = msg;
+        el.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 2200);
+      }
+
+      function openModal(id) {
+        const m = document.getElementById(id);
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+
+      function closeModal(id) {
+        const m = document.getElementById(id);
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderStats() {
+        const today = getToday();
+        const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+        document.getElementById('header-date').textContent =
+          `${today.getFullYear()} 年 ${today.getMonth() + 1} 月 ${today.getDate()} 日（週${weekdays[today.getDay()]}）`;
+
+        let totalCount = 0;
+        let paidCount = 0;
+        let unpaidCount = 0;
+        let unpaidAmount = 0;
+        let redCount = 0;
+        let redAmount = 0;
+        let yellowCount = 0;
+        let yellowAmount = 0;
+
+        groups.forEach(g => {
+          g.categories.forEach(c => {
+            c.items.forEach(it => {
+              totalCount++;
+              const status = getItemStatus(it);
+              const amt = Number(it.amount) || 0;
+              if (status === 'white') {
+                paidCount++;
+              } else {
+                unpaidCount++;
+                unpaidAmount += amt;
+                if (status === 'red') {
+                  redCount++;
+                  redAmount += amt;
+                } else if (status === 'yellow') {
+                  yellowCount++;
+                  yellowAmount += amt;
+                }
+              }
+            });
+          });
+        });
+
+        document.getElementById('stat-unpaid-amount').textContent = formatCurrency(unpaidAmount);
+        document.getElementById('stat-unpaid-count').textContent = `${unpaidCount} 筆待繳`;
+        document.getElementById('stat-red-count').textContent = `${redCount} 筆`;
+        document.getElementById('stat-red-amount').textContent = formatCurrency(redAmount);
+        document.getElementById('stat-yellow-count').textContent = `${yellowCount} 筆`;
+        document.getElementById('stat-yellow-amount').textContent = formatCurrency(yellowAmount);
+
+        const pct = totalCount === 0 ? 0 : Math.round((paidCount / totalCount) * 100);
+        document.getElementById('stat-progress-text').textContent = `${paidCount} / ${totalCount} 筆已完成 (${pct}%)`;
+        document.getElementById('stat-progress-bar').style.width = `${pct}%`;
+
+        const anyCollapsed = groups.some(g => !g.expanded);
+        document.getElementById('toggle-all-text').textContent = anyCollapsed ? '全部展開' : '全部收合';
+      }
+
+      function renderFilterBar() {
+        document.querySelectorAll('.filter-pill').forEach(btn => {
+          const isAct = btn.dataset.filter === activeFilter;
+          if (isAct) {
+            btn.className = 'filter-pill theme-btn-primary px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition border border-transparent shadow-xs';
+            btn.style.background = '';
+            btn.style.color = '';
+            btn.style.borderColor = '';
+          } else {
+            btn.className = 'filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition border hover:opacity-85';
+            btn.style.background = 'var(--pill-bg)';
+            btn.style.color = 'var(--pill-text)';
+            btn.style.borderColor = 'var(--pill-border)';
+          }
+        });
+      }
+
+      function getGroupSummary(group) {
+        let red = 0, yellow = 0, green = 0, white = 0, unpaidAmt = 0;
+        group.categories.forEach(cat => {
+          cat.items.forEach(it => {
+            const st = getItemStatus(it);
+            if (st === 'red') { red++; unpaidAmt += Number(it.amount) || 0; }
+            else if (st === 'yellow') { yellow++; unpaidAmt += Number(it.amount) || 0; }
+            else if (st === 'green') { green++; unpaidAmt += Number(it.amount) || 0; }
+            else white++;
+          });
+        });
+        return { red, yellow, green, white, unpaidAmt, total: red + yellow + green + white };
+      }
+
+      function getCategorySummary(cat) {
+        let red = 0, yellow = 0, green = 0, white = 0, unpaidAmt = 0;
+        cat.items.forEach(it => {
+          const st = getItemStatus(it);
+          if (st === 'red') { red++; unpaidAmt += Number(it.amount) || 0; }
+          else if (st === 'yellow') { yellow++; unpaidAmt += Number(it.amount) || 0; }
+          else if (st === 'green') { green++; unpaidAmt += Number(it.amount) || 0; }
+          else white++;
+        });
+        return { red, yellow, green, white, unpaidAmt, total: red + yellow + green + white };
+      }
+
+      function renderStatusDots(summary) {
+        const isDark = currentTheme === 'dark';
+        const badges = [];
+        if (summary.red > 0) {
+          badges.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full ${isDark ? 'bg-rose-500/20 text-rose-300' : 'bg-rose-100 text-rose-700'} text-[11px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>${summary.red}</span>`);
+        }
+        if (summary.yellow > 0) {
+          badges.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full ${isDark ? 'bg-amber-500/20 text-amber-300' : 'bg-amber-100 text-amber-800'} text-[11px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>${summary.yellow}</span>`);
+        }
+        if (summary.green > 0) {
+          badges.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full ${isDark ? 'bg-emerald-500/20 text-emerald-300' : 'bg-emerald-100 text-emerald-700'} text-[11px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>${summary.green}</span>`);
+        }
+        if (badges.length === 0 && summary.white > 0) {
+          badges.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full ${isDark ? 'bg-slate-700 text-slate-300' : 'bg-slate-100 text-slate-600'} text-[11px] font-semibold">✨ 全部已繳</span>`);
+        }
+        return badges.join('');
+      }
+
+      function renderGroups() {
+        const container = document.getElementById('groups-container');
+        const emptyState = document.getElementById('empty-state');
+        const isDark = currentTheme === 'dark';
+        const isColorful = currentTheme === 'colorful';
+
+        if (groups.length === 0) {
+          container.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          document.getElementById('empty-title').textContent = '目前沒有大群組';
+          document.getElementById('empty-desc').textContent = '先建立一個大群組（例如：爸爸、媽媽、家用），點開後即可新增第二層大項與繳款細項。';
+          document.getElementById('btn-empty-add').classList.remove('hidden');
+          lucide.createIcons();
+          return;
+        }
+
+        let visibleGroupsCount = 0;
+        const htmlParts = [];
+
+        groups.forEach((group, gIdx) => {
+          const gSummary = getGroupSummary(group);
+          const colorTheme = COLORFUL_GROUP_THEMES[gIdx % COLORFUL_GROUP_THEMES.length];
+
+          const isFiltering = activeFilter !== 'all';
+          if (isFiltering) {
+            const hasMatch = group.categories.some(cat =>
+              cat.items.some(it => getItemStatus(it) === activeFilter)
+            );
+            if (!hasMatch) return;
+          }
+
+          visibleGroupsCount++;
+          const isGroupOpen = isFiltering ? true : !!group.expanded;
+
+          // Build Level 2 Categories HTML
+          let catsHtml = '';
+          if (isGroupOpen) {
+            const visibleCats = group.categories.filter(cat => {
+              if (!isFiltering) return true;
+              return cat.items.some(it => getItemStatus(it) === activeFilter);
+            });
+
+            if (visibleCats.length === 0) {
+              catsHtml = `
+                <div class="text-center py-6 px-4 rounded-2xl border-2 border-dashed" style="background: var(--surface-soft); border-color: var(--surface-border)">
+                  <p class="text-xs mb-2.5" style="color: var(--text-muted)">這個群組還沒有第二層大項（如：卡費、管理費、保險費）</p>
+                  <button type="button" data-action="add-cat" data-group-id="${group.id}" class="theme-btn-sec px-3.5 py-1.5 text-xs font-bold rounded-xl transition shadow-2xs">
+                    ＋ 新增大項
+                  </button>
+                </div>
+              `;
+            } else {
+              catsHtml = visibleCats.map(cat => {
+                const cSummary = getCategorySummary(cat);
+                const isCatOpen = isFiltering ? true : !!cat.expanded;
+
+                const filteredItems = cat.items
+                  .filter(it => !isFiltering || getItemStatus(it) === activeFilter)
+                  .slice()
+                  .sort((a, b) => {
+                    if (a.paid !== b.paid) return a.paid ? 1 : -1;
+                    return getDaysRemaining(a.dueDate) - getDaysRemaining(b.dueDate);
+                  });
+
+                let itemsHtml = '';
+                if (isCatOpen) {
+                  if (filteredItems.length === 0) {
+                    itemsHtml = `
+                      <div class="text-center py-4 text-xs" style="color: var(--text-muted)">
+                        尚未新增項目，點右上角「＋ 項目」開始記錄 🐾
+                      </div>
+                    `;
+                  } else {
+                    itemsHtml = filteredItems.map(item => {
+                      const status = getItemStatus(item);
+                      const cardClass = `bill-card-${status}`;
+                      const badgeText = getDaysBadgeText(item);
+
+                      let badgeStyle = '';
+                      if (status === 'red') {
+                        badgeStyle = isDark ? 'bg-rose-500/25 text-rose-200 border-rose-400/40' : 'bg-rose-100 text-rose-700 border-rose-200';
+                      } else if (status === 'yellow') {
+                        badgeStyle = isDark ? 'bg-amber-500/25 text-amber-200 border-amber-400/40' : 'bg-amber-100 text-amber-800 border-amber-200';
+                      } else if (status === 'green') {
+                        badgeStyle = isDark ? 'bg-emerald-500/25 text-emerald-200 border-emerald-400/40' : 'bg-emerald-100 text-emerald-700 border-emerald-200';
+                      } else {
+                        badgeStyle = 'bg-slate-100 text-slate-600 border-slate-200';
+                      }
+
+                      const checkBtnStyle = item.paid
+                        ? 'bg-emerald-500 border-emerald-500 text-white shadow-xs'
+                        : isDark
+                          ? 'bg-slate-900/70 border-slate-500 text-transparent hover:border-sky-400'
+                          : isColorful
+                            ? 'bg-white border-pink-300 text-transparent hover:border-pink-500'
+                            : 'bg-white border-slate-300 text-transparent hover:border-slate-500';
+
+                      const canRollNext = item.paid && item.cycle && item.cycle !== 'once';
+                      const itemTitleCls = item.paid
+                        ? 'line-through text-slate-400'
+                        : isDark ? 'text-white' : 'text-slate-900';
+                      const itemMetaCls = item.paid
+                        ? 'text-slate-400'
+                        : isDark ? 'text-slate-300' : 'text-slate-600';
+                      const cycleTagCls = item.paid
+                        ? 'bg-slate-100 text-slate-500 border-slate-200'
+                        : isDark
+                          ? 'bg-slate-900/60 text-slate-200 border-slate-600/70'
+                          : 'bg-white/85 text-slate-700 border-slate-200/80';
+
+                      return `
+                        <div class="${cardClass} border rounded-2xl p-3 transition-all duration-200 flex items-start sm:items-center justify-between gap-2.5 shadow-2xs">
+                          <div class="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">
+                            <button type="button"
+                              data-action="toggle-paid"
+                              data-group-id="${group.id}"
+                              data-cat-id="${cat.id}"
+                              data-item-id="${item.id}"
+                              aria-label="${item.paid ? '取消已繳' : '勾選已繳'}"
+                              class="w-6 h-6 mt-0.5 sm:mt-0 rounded-full border-2 flex items-center justify-center shrink-0 transition active:scale-90 ${checkBtnStyle}">
+                              <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+                            </button>
+
+                            <div class="min-w-0 flex-1 cursor-pointer" data-action="edit-item" data-group-id="${group.id}" data-cat-id="${cat.id}" data-item-id="${item.id}">
+                              <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                                <span class="text-sm font-bold ${itemTitleCls} truncate max-w-full">${escapeHtml(item.name)}</span>
+                                <span class="px-1.5 py-0.5 rounded-lg text-[10px] font-bold border shrink-0 ${cycleTagCls}">${CYCLE_LABELS[item.cycle] || '單次'}</span>
+                              </div>
+                              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-1 text-xs ${itemMetaCls}">
+                                <span class="inline-flex items-center gap-1 shrink-0">
+                                  <i data-lucide="calendar" class="w-3 h-3"></i>
+                                  ${formatShortDate(item.dueDate)} 截止
+                                </span>
+                                ${item.note ? `<span class="opacity-80 truncate max-w-[180px] sm:max-w-[240px]">· ${escapeHtml(item.note)}</span>` : ''}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="flex flex-col items-end gap-1.5 shrink-0">
+                            <div class="flex items-center gap-1.5">
+                              <span class="text-sm font-extrabold tabular-nums ${item.paid ? 'text-slate-400' : isDark ? 'text-white' : 'text-slate-900'}">${formatCurrency(item.amount)}</span>
+                              <button type="button" data-action="edit-item" data-group-id="${group.id}" data-cat-id="${cat.id}" data-item-id="${item.id}" class="p-1 opacity-60 hover:opacity-100 rounded-lg transition" title="編輯項目">
+                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                              </button>
+                            </div>
+                            <div class="flex flex-wrap justify-end items-center gap-1.5">
+                              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${badgeStyle} whitespace-nowrap">${badgeText}</span>
+                              ${canRollNext ? `
+                                <button type="button"
+                                  data-action="roll-next"
+                                  data-group-id="${group.id}"
+                                  data-cat-id="${cat.id}"
+                                  data-item-id="${item.id}"
+                                  class="theme-btn-primary px-2 py-0.5 rounded-full text-[11px] font-bold hover:opacity-90 transition whitespace-nowrap"
+                                  title="結轉至下一個繳款週期">
+                                  下期 →
+                                </button>
+                              ` : ''}
+                            </div>
+                          </div>
+                        </div>
+                      `;
+                    }).join('');
+                  }
+                }
+
+                return `
+                  <div class="rounded-2xl border overflow-hidden" style="background: var(--cat-wrap-bg); border-color: var(--cat-wrap-border)">
+                    <div class="px-3.5 py-2.5 transition ${isCatOpen ? 'accordion-open border-b' : ''}" style="background: var(--cat-head-bg); border-color: var(--cat-wrap-border)">
+                      <!-- Row 1: Title + Action Buttons -->
+                      <div class="flex items-center justify-between gap-2">
+                        <button type="button" data-action="toggle-cat" data-group-id="${group.id}" data-cat-id="${cat.id}" class="flex items-center gap-2 min-w-0 flex-1 text-left">
+                          <span class="w-7 h-7 rounded-xl border flex items-center justify-center text-sm shrink-0" style="background: var(--surface-bg); border-color: var(--surface-border)">${escapeHtml(cat.emoji)}</span>
+                          <span class="text-sm font-extrabold truncate" style="color: var(--cat-title)">${escapeHtml(cat.name)}</span>
+                          <span class="text-xs font-semibold shrink-0" style="color: var(--text-muted)">(${cat.items.length})</span>
+                        </button>
+
+                        <div class="flex items-center gap-1 shrink-0">
+                          <button type="button" data-action="add-item" data-group-id="${group.id}" data-cat-id="${cat.id}" class="px-2.5 py-1 text-xs font-bold rounded-xl border transition flex items-center gap-1 shadow-2xs active:scale-95 hover:opacity-90" style="background: var(--surface-bg); border-color: var(--surface-border); color: var(--text-main)">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            <span>項目</span>
+                          </button>
+                          <button type="button" data-action="edit-cat" data-group-id="${group.id}" data-cat-id="${cat.id}" class="p-1.5 rounded-xl transition hover:opacity-100 opacity-65" style="color: var(--text-main)" title="編輯大項">
+                            <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                          </button>
+                          <button type="button" data-action="delete-cat" data-group-id="${group.id}" data-cat-id="${cat.id}" class="p-1.5 text-rose-500/75 hover:text-rose-500 rounded-xl transition" title="刪除大項">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                          </button>
+                          <button type="button" data-action="toggle-cat" data-group-id="${group.id}" data-cat-id="${cat.id}" class="p-1 opacity-70 hover:opacity-100" style="color: var(--text-main)">
+                            <i data-lucide="chevron-down" class="w-4 h-4 accordion-chevron"></i>
+                          </button>
+                        </div>
+                      </div>
+
+                      <!-- Row 2: Status Dots + Unpaid Amount Pill -->
+                      <div class="mt-2 pl-9 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-1.5">${renderStatusDots(cSummary)}</div>
+                        ${cSummary.unpaidAmt > 0 ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full border text-xs font-bold tabular-nums shrink-0" style="background: var(--surface-bg); border-color: var(--surface-border); color: var(--text-main)">待繳 ${formatCurrency(cSummary.unpaidAmt)}</span>` : ''}
+                      </div>
+                    </div>
+
+                    ${isCatOpen ? `<div class="p-2.5 space-y-2">${itemsHtml}</div>` : ''}
+                  </div>
+                `;
+              }).join('');
+            }
+          }
+
+          const articleCls = isColorful
+            ? `bg-white/95 rounded-3xl border-2 ${colorTheme.border} shadow-sm overflow-hidden`
+            : `theme-surface rounded-3xl shadow-sm overflow-hidden`;
+
+          const headerCls = isColorful
+            ? `px-4 py-3.5 ${colorTheme.headerBg} transition ${isGroupOpen ? 'accordion-open border-b border-pink-100/80' : ''}`
+            : `px-4 py-3.5 transition ${isGroupOpen ? 'accordion-open border-b' : ''}`;
+
+          const headerStyle = isColorful ? '' : `border-color: var(--surface-border)`;
+
+          const avatarCls = isColorful
+            ? `w-11 h-11 rounded-2xl ${colorTheme.avatarBg} flex items-center justify-center text-2xl shrink-0 shadow-2xs`
+            : `w-11 h-11 rounded-2xl flex items-center justify-center text-2xl shrink-0 border`;
+
+          const avatarStyle = isColorful ? '' : `background: var(--surface-soft); border-color: var(--surface-border)`;
+
+          htmlParts.push(`
+            <article class="${articleCls}">
+              <!-- Level 1 Group Header -->
+              <div class="${headerCls}" style="${headerStyle}">
+                <div class="flex items-center justify-between gap-2">
+                  <button type="button" data-action="toggle-group" data-group-id="${group.id}" class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                    <div class="${avatarCls}" style="${avatarStyle}">
+                      ${escapeHtml(group.emoji)}
+                    </div>
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <h2 class="text-base font-extrabold truncate" style="color: var(--text-main)">${escapeHtml(group.name)}</h2>
+                        <div class="flex items-center gap-1 flex-wrap">${renderStatusDots(gSummary)}</div>
+                      </div>
+                      <div class="text-xs mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5" style="color: var(--text-muted)">
+                        <span>${group.categories.length} 大項 · ${gSummary.total} 筆</span>
+                        ${gSummary.unpaidAmt > 0 ? `<span class="font-bold tabular-nums ${isColorful ? 'text-pink-600' : isDark ? 'text-sky-400' : 'text-slate-900'}">· 待繳 ${formatCurrency(gSummary.unpaidAmt)}</span>` : ''}
+                      </div>
+                    </div>
+                  </button>
+
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" data-action="add-cat" data-group-id="${group.id}" class="theme-btn-sec px-2.5 py-1.5 text-xs font-bold rounded-xl transition flex items-center gap-1 shadow-2xs active:scale-95 hover:opacity-90" title="新增第二層大項">
+                      <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                      <span class="hidden sm:inline">大項</span>
+                    </button>
+                    <button type="button" data-action="edit-group" data-group-id="${group.id}" class="p-1.5 rounded-xl transition opacity-65 hover:opacity-100" style="color: var(--text-main)" title="編輯群組">
+                      <i data-lucide="edit-3" class="w-4 h-4"></i>
+                    </button>
+                    <button type="button" data-action="delete-group" data-group-id="${group.id}" class="p-1.5 text-rose-500/75 hover:text-rose-500 rounded-xl transition" title="刪除群組">
+                      <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                    <button type="button" data-action="toggle-group" data-group-id="${group.id}" class="p-1 opacity-70 hover:opacity-100" style="color: var(--text-main)">
+                      <i data-lucide="chevron-down" class="w-5 h-5 accordion-chevron"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Level 2 Container -->
+              ${isGroupOpen ? `<div class="p-3.5 space-y-3" style="background: var(--surface-bg)">${catsHtml}</div>` : ''}
+            </article>
+          `);
+        });
+
+        if (visibleGroupsCount === 0) {
+          container.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          document.getElementById('empty-title').textContent = '這個顏色分類目前沒有項目';
+          document.getElementById('empty-desc').textContent = '切換回「🌈 全部項目」即可查看所有大群組與帳單。';
+          document.getElementById('btn-empty-add').classList.add('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+          container.innerHTML = htmlParts.join('');
+        }
+
+        lucide.createIcons();
+      }
+
+      function renderAll() {
+        applyTheme();
+        renderStats();
+        renderFilterBar();
+        renderGroups();
+      }
+
+      // Emoji pickers
+      function renderEmojiPicker(containerId, emojis, selectedVal, onPick) {
+        const el = document.getElementById(containerId);
+        el.innerHTML = emojis.map(em => {
+          const isSel = em === selectedVal;
+          const cls = isSel
+            ? 'h-10 rounded-2xl text-xl flex items-center justify-center border-2 transition active:scale-90 scale-105 shadow-xs border-pink-400 bg-pink-500/15'
+            : 'h-10 rounded-2xl text-xl flex items-center justify-center border transition active:scale-90 hover:opacity-85';
+          const sty = isSel ? '' : 'background: var(--surface-soft); border-color: var(--surface-border)';
+          return `<button type="button" data-emoji="${em}" class="${cls}" style="${sty}">${em}</button>`;
+        }).join('');
+        el.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            onPick(btn.dataset.emoji);
+            renderEmojiPicker(containerId, emojis, btn.dataset.emoji, onPick);
+          });
+        });
+      }
+
+      function renderCycleSelector() {
+        document.querySelectorAll('.cycle-btn').forEach(btn => {
+          const isSel = btn.dataset.cycle === selectedCycle;
+          if (isSel) {
+            btn.className = 'cycle-btn theme-btn-primary py-2 px-1 text-xs font-bold rounded-xl border border-transparent transition shadow-xs';
+            btn.style.background = '';
+            btn.style.color = '';
+            btn.style.borderColor = '';
+          } else {
+            btn.className = 'cycle-btn py-2 px-1 text-xs font-semibold rounded-xl border transition hover:opacity-85';
+            btn.style.background = 'var(--surface-soft)';
+            btn.style.color = 'var(--text-main)';
+            btn.style.borderColor = 'var(--surface-border)';
+          }
+        });
+      }
+
+      function updateItemColorPreview() {
+        const dateVal = document.getElementById('item-date-input').value;
+        const paid = document.getElementById('item-paid-input').checked;
+        const box = document.getElementById('item-color-preview');
+        const lbl = document.getElementById('item-preview-label');
+        const daysEl = document.getElementById('item-preview-days');
+
+        if (!dateVal) return;
+        const mockItem = { dueDate: dateVal, paid };
+        const status = getItemStatus(mockItem);
+        const daysText = getDaysBadgeText(mockItem);
+        const isDark = currentTheme === 'dark';
+
+        const styles = {
+          red: { cls: isDark ? 'bg-rose-500/20 text-rose-200 border-rose-400/40' : 'bg-rose-50 text-rose-700 border-rose-200', text: '🔴 提醒顏色：紅色（剩 5 天內）' },
+          yellow: { cls: isDark ? 'bg-amber-500/20 text-amber-200 border-amber-400/40' : 'bg-amber-50 text-amber-800 border-amber-200', text: '🟡 提醒顏色：黃色（剩 6~10 天）' },
+          green: { cls: isDark ? 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40' : 'bg-emerald-50 text-emerald-700 border-emerald-200', text: '🟢 提醒顏色：綠色（超過 10 天）' },
+          white: { cls: 'bg-white text-slate-600 border-slate-200', text: '⚪ 顯示顏色：白色（已繳完）' }
+        };
+
+        box.className = `mt-2 px-3.5 py-2 rounded-2xl text-xs font-semibold flex items-center justify-between border ${styles[status].cls}`;
+        lbl.textContent = styles[status].text;
+        daysEl.textContent = daysText;
+      }
+
+      // Modal openers
+      function openGroupModal(groupId) {
+        const existing = groupId ? groups.find(g => g.id === groupId) : null;
+        document.getElementById('modal-group-title').textContent = existing ? '編輯大群組' : '新增大群組';
+        document.getElementById('group-id-input').value = existing ? existing.id : '';
+        document.getElementById('group-name-input').value = existing ? existing.name : '';
+        selectedGroupEmoji = existing ? existing.emoji : '🐱';
+        renderEmojiPicker('group-emoji-picker', GROUP_EMOJIS, selectedGroupEmoji, em => { selectedGroupEmoji = em; });
+        openModal('modal-group');
+        setTimeout(() => document.getElementById('group-name-input').focus(), 60);
+      }
+
+      function openCategoryModal(groupId, catId) {
+        const group = groups.find(g => g.id === groupId);
+        if (!group) return;
+        const existing = catId ? group.categories.find(c => c.id === catId) : null;
+        document.getElementById('modal-category-title').textContent = existing
+          ? `編輯大項（${group.name}）`
+          : `新增大項至「${group.name}」`;
+        document.getElementById('cat-group-id-input').value = groupId;
+        document.getElementById('cat-id-input').value = existing ? existing.id : '';
+        document.getElementById('cat-name-input').value = existing ? existing.name : '';
+        selectedCatEmoji = existing ? existing.emoji : '💳';
+        renderEmojiPicker('cat-emoji-picker', CAT_EMOJIS, selectedCatEmoji, em => { selectedCatEmoji = em; });
+        openModal('modal-category');
+        setTimeout(() => document.getElementById('cat-name-input').focus(), 60);
+      }
+
+      function openItemModal(groupId, catId, itemId) {
+        const group = groups.find(g => g.id === groupId);
+        const cat = group ? group.categories.find(c => c.id === catId) : null;
+        if (!cat) return;
+        const existing = itemId ? cat.items.find(it => it.id === itemId) : null;
+
+        document.getElementById('modal-item-title').textContent = existing
+          ? '編輯繳款項目'
+          : `新增項目至「${group.name} / ${cat.name}」`;
+        document.getElementById('item-group-id-input').value = groupId;
+        document.getElementById('item-cat-id-input').value = catId;
+        document.getElementById('item-id-input').value = existing ? existing.id : '';
+        document.getElementById('item-name-input').value = existing ? existing.name : '';
+        document.getElementById('item-amount-input').value = existing && existing.amount !== '' ? existing.amount : '';
+        document.getElementById('item-date-input').value = existing ? existing.dueDate : addDaysToToday(7);
+        document.getElementById('item-note-input').value = existing ? (existing.note || '') : '';
+        document.getElementById('item-paid-input').checked = existing ? !!existing.paid : false;
+
+        selectedCycle = existing ? (existing.cycle || 'monthly') : 'monthly';
+        renderCycleSelector();
+        updateItemColorPreview();
+
+        const delBtn = document.getElementById('btn-delete-item');
+        if (existing) {
+          delBtn.classList.remove('hidden');
+        } else {
+          delBtn.classList.add('hidden');
+        }
+
+        openModal('modal-item');
+        setTimeout(() => document.getElementById('item-name-input').focus(), 60);
+      }
+
+      function openConfirm(title, desc, onConfirm) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-desc').textContent = desc;
+        pendingConfirmAction = onConfirm;
+        openModal('modal-confirm');
+      }
+
+      // Event Bindings
+      function bindEvents() {
+        // Theme switcher
+        document.getElementById('theme-switcher').addEventListener('click', e => {
+          const btn = e.target.closest('[data-theme-btn]');
+          if (!btn) return;
+          const next = btn.dataset.themeBtn;
+          if (next === currentTheme) return;
+          currentTheme = next;
+          saveTheme();
+          renderAll();
+          const names = { colorful: '🎨 繽紛風格', minimal: '🤍 簡約風格', dark: '🌙 暗黑模式' };
+          showToast(`已切換為 ${names[currentTheme]}`);
+        });
+
+        document.getElementById('btn-add-group').addEventListener('click', () => openGroupModal(null));
+        document.getElementById('btn-empty-add').addEventListener('click', () => openGroupModal(null));
+
+        document.getElementById('btn-toggle-all').addEventListener('click', () => {
+          const anyCollapsed = groups.some(g => !g.expanded);
+          groups.forEach(g => {
+            g.expanded = anyCollapsed;
+            g.categories.forEach(c => { c.expanded = anyCollapsed; });
+          });
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('btn-close-hint').addEventListener('click', () => {
+          document.getElementById('hierarchy-hint').classList.add('hidden');
+        });
+
+        document.getElementById('btn-reset-demo').addEventListener('click', () => {
+          openConfirm('恢復預設範本資料？', '這會還原預設的「爸爸」、「媽媽」與範例帳單，你目前修改的內容將會被覆蓋。', () => {
+            groups = createDefaultData();
+            activeFilter = 'all';
+            saveState();
+            renderAll();
+            showToast('已恢復預設範本資料 🐱');
+          });
+        });
+
+        document.getElementById('filter-bar').addEventListener('click', e => {
+          const btn = e.target.closest('.filter-pill');
+          if (!btn) return;
+          activeFilter = btn.dataset.filter;
+          renderAll();
+        });
+
+        document.querySelectorAll('[data-close-modal]').forEach(btn => {
+          btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+        });
+        ['modal-group', 'modal-category', 'modal-item', 'modal-confirm'].forEach(id => {
+          document.getElementById(id).addEventListener('click', e => {
+            if (e.target.id === id) closeModal(id);
+          });
+        });
+
+        document.getElementById('btn-confirm-ok').addEventListener('click', () => {
+          closeModal('modal-confirm');
+          if (typeof pendingConfirmAction === 'function') {
+            pendingConfirmAction();
+            pendingConfirmAction = null;
+          }
+        });
+
+        document.querySelectorAll('.quick-cat-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const [name, emoji] = btn.dataset.quickCat.split('|');
+            document.getElementById('cat-name-input').value = name;
+            selectedCatEmoji = emoji;
+            renderEmojiPicker('cat-emoji-picker', CAT_EMOJIS, selectedCatEmoji, em => { selectedCatEmoji = em; });
+          });
+        });
+
+        document.getElementById('cycle-selector').addEventListener('click', e => {
+          const btn = e.target.closest('.cycle-btn');
+          if (!btn) return;
+          selectedCycle = btn.dataset.cycle;
+          renderCycleSelector();
+        });
+
+        document.getElementById('item-date-input').addEventListener('input', updateItemColorPreview);
+        document.getElementById('item-paid-input').addEventListener('change', updateItemColorPreview);
+
+        document.getElementById('form-group').addEventListener('submit', e => {
+          e.preventDefault();
+          const id = document.getElementById('group-id-input').value;
+          const name = document.getElementById('group-name-input').value.trim();
+          if (!name) return;
+
+          if (id) {
+            const g = groups.find(x => x.id === id);
+            if (g) {
+              g.name = name;
+              g.emoji = selectedGroupEmoji;
+            }
+            showToast(`已更新群組「${name}」✨`);
+          } else {
+            groups.push({
+              id: uid('grp'),
+              name,
+              emoji: selectedGroupEmoji,
+              expanded: true,
+              categories: []
+            });
+            showToast(`已新增群組「${name}」🎉`);
+          }
+          saveState();
+          closeModal('modal-group');
+          renderAll();
+        });
+
+        document.getElementById('form-category').addEventListener('submit', e => {
+          e.preventDefault();
+          const groupId = document.getElementById('cat-group-id-input').value;
+          const catId = document.getElementById('cat-id-input').value;
+          const name = document.getElementById('cat-name-input').value.trim();
+          const group = groups.find(g => g.id === groupId);
+          if (!group || !name) return;
+
+          if (catId) {
+            const c = group.categories.find(x => x.id === catId);
+            if (c) {
+              c.name = name;
+              c.emoji = selectedCatEmoji;
+            }
+            showToast(`已更新大項「${name}」✨`);
+          } else {
+            group.expanded = true;
+            group.categories.push({
+              id: uid('cat'),
+              name,
+              emoji: selectedCatEmoji,
+              expanded: true,
+              items: []
+            });
+            showToast(`已新增大項「${name}」🎉`);
+          }
+          saveState();
+          closeModal('modal-category');
+          renderAll();
+        });
+
+        document.getElementById('form-item').addEventListener('submit', e => {
+          e.preventDefault();
+          const groupId = document.getElementById('item-group-id-input').value;
+          const catId = document.getElementById('item-cat-id-input').value;
+          const itemId = document.getElementById('item-id-input').value;
+          const name = document.getElementById('item-name-input').value.trim();
+          const amount = Number(document.getElementById('item-amount-input').value) || 0;
+          const dueDate = document.getElementById('item-date-input').value;
+          const note = document.getElementById('item-note-input').value.trim();
+          const paid = document.getElementById('item-paid-input').checked;
+
+          const group = groups.find(g => g.id === groupId);
+          const cat = group ? group.categories.find(c => c.id === catId) : null;
+          if (!cat || !name || !dueDate) return;
+
+          if (itemId) {
+            const it = cat.items.find(x => x.id === itemId);
+            if (it) {
+              it.name = name;
+              it.amount = amount;
+              it.dueDate = dueDate;
+              it.cycle = selectedCycle;
+              it.note = note;
+              it.paid = paid;
+            }
+            showToast(`已更新「${name}」✨`);
+          } else {
+            group.expanded = true;
+            cat.expanded = true;
+            cat.items.push({
+              id: uid('it'),
+              name,
+              amount,
+              dueDate,
+              cycle: selectedCycle,
+              note,
+              paid
+            });
+            showToast(`已新增「${name}」🎉`);
+          }
+          saveState();
+          closeModal('modal-item');
+          renderAll();
+        });
+
+        document.getElementById('btn-delete-item').addEventListener('click', () => {
+          const groupId = document.getElementById('item-group-id-input').value;
+          const catId = document.getElementById('item-cat-id-input').value;
+          const itemId = document.getElementById('item-id-input').value;
+          const group = groups.find(g => g.id === groupId);
+          const cat = group ? group.categories.find(c => c.id === catId) : null;
+          const item = cat ? cat.items.find(it => it.id === itemId) : null;
+          if (!item) return;
+
+          closeModal('modal-item');
+          openConfirm(`刪除「${item.name}」？`, '刪除後將無法復原這筆繳款紀錄。', () => {
+            cat.items = cat.items.filter(x => x.id !== itemId);
+            saveState();
+            renderAll();
+            showToast(`已刪除「${item.name}」`);
+          });
+        });
+
+        document.getElementById('groups-container').addEventListener('click', e => {
+          const target = e.target.closest('[data-action]');
+          if (!target) return;
+
+          const action = target.dataset.action;
+          const groupId = target.dataset.groupId;
+          const catId = target.dataset.catId;
+          const itemId = target.dataset.itemId;
+
+          const group = groups.find(g => g.id === groupId);
+          const cat = group && catId ? group.categories.find(c => c.id === catId) : null;
+          const item = cat && itemId ? cat.items.find(it => it.id === itemId) : null;
+
+          if (action === 'toggle-group' && group) {
+            group.expanded = !group.expanded;
+            saveState();
+            renderAll();
+          } else if (action === 'edit-group' && group) {
+            openGroupModal(group.id);
+          } else if (action === 'delete-group' && group) {
+            openConfirm(`刪除大群組「${group.name}」？`, '底下的所有第二層大項與繳款項目也會一併刪除。', () => {
+              groups = groups.filter(g => g.id !== group.id);
+              saveState();
+              renderAll();
+              showToast(`已刪除群組「${group.name}」`);
+            });
+          } else if (action === 'add-cat' && group) {
+            openCategoryModal(group.id, null);
+          } else if (action === 'toggle-cat' && cat) {
+            cat.expanded = !cat.expanded;
+            saveState();
+            renderAll();
+          } else if (action === 'edit-cat' && group && cat) {
+            openCategoryModal(group.id, cat.id);
+          } else if (action === 'delete-cat' && group && cat) {
+            openConfirm(`刪除大項「${cat.name}」？`, '這個大項底下的所有繳款細項都會被移除。', () => {
+              group.categories = group.categories.filter(c => c.id !== cat.id);
+              saveState();
+              renderAll();
+              showToast(`已刪除大項「${cat.name}」`);
+            });
+          } else if (action === 'add-item' && group && cat) {
+            openItemModal(group.id, cat.id, null);
+          } else if (action === 'edit-item' && group && cat && item) {
+            openItemModal(group.id, cat.id, item.id);
+          } else if (action === 'toggle-paid' && item) {
+            item.paid = !item.paid;
+            saveState();
+            renderAll();
+            showToast(item.paid ? `「${item.name}」已繳完（變回白色）✨` : `「${item.name}」已恢復為待繳`);
+          } else if (action === 'roll-next' && item) {
+            item.dueDate = advanceCycleDate(item.dueDate, item.cycle);
+            item.paid = false;
+            saveState();
+            renderAll();
+            showToast(`「${item.name}」已結轉至下期（${formatShortDate(item.dueDate)} 截止）🐾`);
+          }
+        });
+      }
+
+      // Init
+      loadState();
+      bindEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
